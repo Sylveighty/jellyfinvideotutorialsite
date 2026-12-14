@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Jellyfin | Home Theater 101</title>
+<meta name="description" content="Official download links for Jellyfin Server on Windows, macOS, Linux and Docker, and the apps for phones, tablets and TVs.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Download Jellyfin">
+<meta property="og:description" content="Official download links for Jellyfin Server on Windows, macOS, Linux and Docker, and the apps for phones, tablets and TVs.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/downloads.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="index.html">Guide</a><a href="downloads.html" aria-current="page">Downloads</a><a href="docs/index.html">Docs</a><a href="index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<h1>Download Jellyfin</h1>
+<p class="lead">You need the server on the PC that holds your media, and an app or a web browser on each device you watch on. The links on this page go to Jellyfin's official download pages and the app store pages they list.</p>
+
+<section id="server">
+<h2>Jellyfin Server</h2>
+<div class="card main-dl">
+  <div>
+    <h3>Windows</h3>
+    <p>This is the one the guide and video use. It runs on the PC where your movies and shows are saved.</p>
+    <div class="cta"><a class="btn p" href="https://jellyfin.org/downloads/windows">Download for Windows</a><a class="btn s" href="index.html#install">See the install steps</a></div>
+  </div>
+  <ol class="do">
+    <li>On the official page, keep <strong>Stable</strong> selected and click <strong>Downloads</strong>.</li>
+    <li>Choose <strong>AMD64</strong>. Despite the name, it is for both Intel and AMD PCs, which covers most of them.</li>
+    <li>Click the file that ends in <code>.exe</code>. That is the installer. You can ignore the <code>.zip</code> file.</li>
+  </ol>
+</div>
+<div class="grid">
+  <div class="card dl"><h3>macOS</h3><p>A <code>.dmg</code> installer for using a Mac as the server.</p><a class="btn s" href="https://jellyfin.org/downloads/macos">macOS download page</a></div>
+  <div class="card dl"><h3>Linux</h3><p>Packages for Debian, Ubuntu and other distributions.</p><a class="btn s" href="https://jellyfin.org/downloads/linux">Linux download page</a></div>
+  <div class="card dl"><h3>Docker</h3><p>Optional, and only for people who already use Docker. This guide doesn't cover it.</p><a class="btn s" href="https://jellyfin.org/downloads/docker">Docker download page</a></div>
+</div>
+</section>
+
+<section id="apps">
+<h2>Apps for watching</h2>
+<p class="lead">Install the server first. The app asks for your server when you open it.</p>
+<div class="grid">
+  <div class="card dl"><h3>Android phone or tablet</h3><p>The app shown in the video.</p><a class="btn s" href="https://play.google.com/store/apps/details?id=org.jellyfin.mobile">Open in Google Play</a></div>
+  <div class="card dl"><h3>iPhone and iPad</h3><p>Listed as Jellyfin Mobile in the App Store.</p><a class="btn s" href="https://apps.apple.com/us/app/jellyfin-mobile/id1480192618?mt=8">Open in the App Store</a></div>
+  <div class="card dl"><h3>Android TV and Google TV</h3><p>Made for a TV remote. It is a separate app from the phone one.</p><a class="btn s" href="https://play.google.com/store/apps/details?id=org.jellyfin.androidtv">Open TV app in Google Play</a></div>
+  <div class="card dl"><h3>Web browser</h3><p>Nothing to install. On a computer at home, type your server address, like <code>http://192.168.254.100:8096</code>.</p><a class="btn s" href="index.html#watch">Find your server address</a></div>
+</div>
+</section>
+
+<section id="tv">
+<h2>Other TVs and consoles</h2>
+<p class="lead">These are official Jellyfin apps too. Search for Jellyfin in the store on the device itself, or check its store page first. Availability can differ by country and TV model.</p>
+<div class="stores">
+  <a class="btn s" href="https://us.lgappstv.com/main/tvapp/detail?appId=1030579">LG TV (webOS)</a>
+  <a class="btn s" href="https://www.samsung.com/us/tvs/smart-tv/samsung-tv-apps-detail/?appId=3202007021208">Samsung TV (Tizen)</a>
+  <a class="btn s" href="https://channelstore.roku.com/details/592369/jellyfin">Roku</a>
+  <a class="btn s" href="https://www.amazon.com/gp/aw/d/B07TX7Z725">Amazon Fire TV</a>
+  <a class="btn s" href="https://apps.microsoft.com/detail/9P2DRTG62QF8">Xbox</a>
+</div>
+<p class="tip">The Roku store may say you need a cable or satellite subscription. You don't. Jellyfin and its official apps need no subscription of any kind.</p>
+<p>Not sure which one to get? Read <a href="docs/client-apps.html">Client apps</a>, or see the <a href="https://jellyfin.org/downloads/clients/">full list on jellyfin.org</a>.</p>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="index.html">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizing your media | Home Theater 101</title>
+<meta name="description" content="How to name folders and files for movies, TV shows, music and home videos, with examples to copy.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Organizing your media">
+<meta property="og:description" content="How to name folders and files for movies, TV shows, music and home videos, with examples to copy.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/organizing-media.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Organizing your media</p>
+<h1>Organizing your media</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#basics">Start with one folder per type</a></li><li><a href="#movies">Movies</a></li><li><a href="#shows">TV shows</a></li><li><a href="#specials">Specials and OVAs (Season 00)</a></li><li><a href="#music">Music</a></li><li><a href="#home-videos">Home videos and photos</a></li><li><a href="#ids">Still matching the wrong title?</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">Jellyfin reads your folder and file names to work out what each video is. Good names mean the right posters show up without any fixing.</p>
+
+<h2 id="basics">Start with one folder per type</h2>
+<p>Keep each kind of media in its own folder. Each one becomes its own <a href="libraries.html">library</a>.</p><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">D:\Media
+├── Movies
+├── Shows
+├── Music
+└── Home Videos</pre><p>Two rules help with every movie and show:</p>
+<ul>
+<li>Leave these symbols out of names: <code>&lt; &gt; : " / \ | ? *</code>. For <em>Spider-Man: No Way Home</em>, drop the colon.</li>
+<li>Spell titles the way they appear on <a href="https://www.themoviedb.org/">themoviedb.org</a>, one of the sites Jellyfin gets its details from.</li>
+</ul>
+
+<h2 id="movies">Movies</h2>
+<ol class="do">
+  <li>Make one folder for each movie.</li>
+  <li>Name it with the title and year: <code>Good Will Hunting (1997)</code>.</li>
+  <li>Put the movie file inside and give it the same name as the folder.</li>
+</ol><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Movies
+├── Good Will Hunting (1997)
+│   ├── Good Will Hunting (1997).mkv
+│   └── Good Will Hunting (1997).en.srt
+└── Spider-Man No Way Home (2021)
+    └── Spider-Man No Way Home (2021).mp4</pre><p>The year is optional, but it helps Jellyfin tell apart movies that share a title. The <code>.srt</code> file is a subtitle, covered in <a href="subtitles.html">Subtitles</a>.</p>
+
+<h2 id="shows">TV shows</h2>
+<ol class="do">
+  <li>Make one folder for each show, with the year it started: <code>Mushoku Tensei (2021)</code>.</li>
+  <li>Inside it, make a folder for each season: <code>Season 01</code>, <code>Season 02</code>. Write the whole word, not <code>S01</code>.</li>
+  <li>Put the season and episode number in each file name. <code>S01E03</code> means season 1, episode 3.</li>
+</ol><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Shows
+└── Mushoku Tensei (2021)
+    ├── Season 00
+    │   └── Mushoku Tensei S00E01.mkv
+    ├── Season 01
+    │   ├── Mushoku Tensei S01E01.mkv
+    │   └── Mushoku Tensei S01E02.mkv
+    └── Season 02
+        ├── Mushoku Tensei S02E01.mkv
+        └── Mushoku Tensei S02E02.mkv</pre><p>Keep all episodes inside season folders. Don't leave some loose in the show's main folder. If one file holds two episodes, name it like <code>S01E01-E02</code>.</p>
+
+<h2 id="specials">Specials and OVAs (Season 00)</h2>
+<p>Holiday episodes, OVAs, recaps and anything else outside the normal seasons go in a folder called <code>Season 00</code>.</p><ol class="do">
+  <li>Look up the show on <a href="https://www.themoviedb.org/">themoviedb.org</a> and open its Specials season.</li>
+  <li>If your special is listed, use its number, like <code>S00E01</code>.</li>
+  <li>If it isn't listed, give the file a plain descriptive name instead, like <code>Beach Episode Recap.mkv</code>. A made-up number could pull in details for the wrong episode.</li>
+</ol>
+
+<h2 id="music">Music</h2>
+<p>Put each album in its own folder. How you group those folders is up to you. By artist is the usual way.</p><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Music
+└── Some Artist
+    ├── First Album
+    │   ├── cover.jpg
+    │   ├── 01 Opening Song.mp3
+    │   └── 02 Second Song.mp3
+    └── Second Album
+        └── 01 Another Song.flac</pre><p>For music, Jellyfin mostly ignores file names. It reads the tags saved inside each song, like title, artist and album. If songs show up under the wrong album, fix the tags with a music tag editor.</p>
+<p>Add an image named <code>cover.jpg</code> to an album folder to set its cover. Audio saved as <code>.mp4</code> won't be picked up as music, so rename it to <code>.m4a</code>.</p>
+
+<h2 id="home-videos">Home videos and photos</h2>
+<p>Your own clips have no online database to match, so there is no naming pattern to follow. Jellyfin has a library type for them called <strong>Home Videos and Photos</strong>. Use folder names your family will recognize. One way to do it:</p><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Home Videos
+├── 2024-12 Christmas
+│   ├── Opening gifts.mp4
+│   └── Family photo.jpg
+└── 2025-04 Beach trip
+    └── First swim.mp4</pre><p>Starting with the year and month keeps the folders in date order.</p>
+
+<h2 id="ids">Still matching the wrong title?</h2>
+<p>You can add an ID from themoviedb.org to the folder name. This is optional and only worth doing for stubborn titles. The ID is the number in the page address, so <code>themoviedb.org/movie/569094-spider-man-across-the-spider-verse</code> becomes:</p><pre class="tree" tabindex="0" role="group" aria-label="Example folder name">Spider-Man Across the Spider-Verse (2023) [tmdbid-569094]</pre><p>For most titles, <a href="libraries.html#identify">Identify</a> is quicker.</p>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/server/media/movies">Movies</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/media/shows">TV shows</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/media/music">Music</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/metadata/identifiers">Metadata provider identifiers</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="installing-on-windows.html">Previous: Installing on Windows</a><a class="btn s" href="libraries.html">Next: Libraries</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

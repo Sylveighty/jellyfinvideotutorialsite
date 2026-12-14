@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Users and parental controls | Home Theater 101</title>
+<meta name="description" content="Give each person their own login, choose which libraries they see, and set limits for kids.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Users and parental controls">
+<meta property="og:description" content="Give each person their own login, choose which libraries they see, and set limits for kids.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/users.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Users and parental controls</p>
+<h1>Users and parental controls</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add">Add a family member</a></li><li><a href="#access">Choose which libraries they see</a></li><li><a href="#kids">Set limits for kids</a></li><li><a href="#care">Two settings to be careful with</a></li><li><a href="#password">Forgotten passwords and locked accounts</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">With separate accounts, everyone gets their own watch history, and you decide what each person can open. The accounts exist only on your server. Nothing is sent to an outside server when someone signs in.</p>
+
+<h2 id="add">Add a family member</h2>
+<ol class="do">
+  <li>Sign in with your admin account, open the menu (☰) and go to <strong>Dashboard → Users</strong>.</li>
+  <li>Click the <strong>+</strong> button at the top.</li>
+  <li>Type a name and a password.</li>
+  <li>Tick <strong>Enable access to all libraries</strong>, or tick only the libraries this person should see.</li>
+  <li>Save the new user.</li>
+</ol><p class="tip">New accounts are hidden from the login screen. The person signs in by clicking <strong>Manual Login</strong> and typing their name. To show the account there instead, open the user's <strong>Profile</strong> tab, untick <strong>Hide this user from login screens</strong> and click <strong>Save</strong>.</p>
+
+<h2 id="access">Choose which libraries they see</h2>
+<ol class="do">
+  <li>In <strong>Dashboard → Users</strong>, click the person.</li>
+  <li>Open the <strong>Access</strong> tab.</li>
+  <li>Untick <strong>Enable access to all libraries</strong>.</li>
+  <li>Tick the libraries they can open and click <strong>Save</strong>.</li>
+</ol><p>When you add a new library later, anyone without access to all libraries won't see it until you tick it for them.</p>
+
+<h2 id="kids">Set limits for kids</h2>
+<ol class="do">
+  <li>Click the child's account and open the <strong>Parental Control</strong> tab.</li>
+  <li>Set <strong>Maximum allowed parental rating</strong>. Anything rated higher is hidden.</li>
+  <li>Under <strong>Block items with no or unrecognized rating information</strong>, tick the types you want to hide when they have no rating.</li>
+  <li>Add an <strong>Access Schedule</strong> if you want to limit the hours. Playback stops when the time is up.</li>
+  <li>Click <strong>Save</strong>, then sign in as the child to check what they can see.</li>
+</ol><p>Ratings can be missing or wrong. For young children, a separate Kids library that you fill yourself is easier to trust. Give their account access to that library only.</p>
+
+<h2 id="care">Two settings to be careful with</h2>
+<ul>
+<li><strong>Allow this user to manage the server</strong> makes someone a full admin. Leave it off for everyone but you.</li>
+<li><strong>Allow media deletion from</strong> lets someone delete titles. This removes the actual files from your PC, not only the entry in Jellyfin.</li>
+</ul>
+
+<h2 id="password">Forgotten passwords and locked accounts</h2>
+<p>If someone forgets their password, open their account in <strong>Dashboard → Users</strong>, go to the <strong>Password</strong> tab and set a new one.</p>
+<p>By default, an account locks after 3 wrong passwords, or 5 for an admin. To unlock it:</p><ol class="do">
+  <li>Open the person's <strong>Profile</strong> tab.</li>
+  <li>Untick <strong>Disable this user</strong>.</li>
+  <li>Click <strong>Save</strong>.</li>
+</ol>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/server/users/">Users</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/users/adding-managing-users">Managing users</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="libraries.html">Previous: Libraries</a><a class="btn s" href="client-apps.html">Next: Client apps</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

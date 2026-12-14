@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Installing on Windows | Home Theater 101</title>
+<meta name="description" content="What each installer screen means, how the tray app works, and how to update or uninstall.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Installing on Windows">
+<meta property="og:description" content="What each installer screen means, how the tray app works, and how to update or uninstall.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/installing-on-windows.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Installing on Windows</p>
+<h1>Installing on Windows</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#install">Install Jellyfin</a></li><li><a href="#service">What about "Install as a Service"?</a></li><li><a href="#tray">The tray app</a></li><li><a href="#update">Update to a new version</a></li><li><a href="#uninstall">Uninstall Jellyfin</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">The <a href="../index.html#install">main guide</a> has the quick version. This page explains each installer screen, the tray icon, and what to do when a new version comes out.</p>
+
+<h2 id="install">Install Jellyfin</h2>
+<ol class="do">
+  <li>Get the installer from the <a href="../downloads.html">Downloads page</a> and open it. Click <strong>Yes</strong> if Windows asks for permission.</li>
+  <li>Click through the welcome and license screens.</li>
+  <li>On the setup type screen, keep <strong>Basic Install (Recommended)</strong>. It runs Jellyfin under your own Windows account, so it can open the same media folders you can.</li>
+  <li>Next come the install folder and the data folder. The data folder holds your settings, accounts and posters. Leave both as they are.</li>
+  <li>Check the summary and click <strong>Install</strong>.</li>
+  <li>Open the <strong>Jellyfin Server</strong> shortcut on the desktop, then go to <code>http://localhost:8096</code> in your browser to <a href="../index.html#wizard">run the setup wizard</a>.</li>
+</ol><p class="tip warn">Never pick your media folder as the install or data folder. The installer warns about this too. Those folders are only for Jellyfin's own files.</p>
+
+<h2 id="service">What about "Install as a Service"?</h2>
+<p>Skip it. The installer labels it as being for advanced users only.</p>
+<p>A service keeps Jellyfin running even when nobody is signed in to Windows, which suits a PC that is only a server. The catch is that you have to give it permission to your media folders by hand. It is optional, and the <a href="https://jellyfin.org/docs/general/installation/advanced/windows">official Windows Service page</a> has the steps.</p>
+
+<h2 id="tray">The tray app</h2>
+<p>The <strong>Jellyfin Server</strong> shortcut starts the server and puts an icon in the taskbar tray, near the clock. Click the <strong>^</strong> arrow if you don't see it. Double-click the icon to open Jellyfin, or right-click it for this menu:</p><div class="table" tabindex="0" role="group" aria-label="Table"><table>
+<thead><tr><th scope="col">Menu item</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Autostart</th><td>When ticked, Jellyfin starts each time you sign in to Windows.</td></tr>
+<tr><th scope="row">Start Jellyfin</th><td>Starts the server if it is stopped.</td></tr>
+<tr><th scope="row">Stop Jellyfin</th><td>Stops the server. Nobody can watch until you start it again.</td></tr>
+<tr><th scope="row">Open Jellyfin</th><td>Opens your library in the browser.</td></tr>
+<tr><th scope="row">Show Logs</th><td>Opens the folder of log files, useful when you ask for help.</td></tr>
+<tr><th scope="row">Exit</th><td>Closes the tray app and the server.</td></tr>
+</tbody></table></div>
+
+<h2 id="update">Update to a new version</h2>
+<ol class="do">
+  <li>Make a backup first (optional, but smart). In Jellyfin, open the menu (☰), go to <strong>Dashboard → Backups</strong> and click <strong>Create Backup</strong>.</li>
+  <li>Right-click the tray icon and choose <strong>Exit</strong>.</li>
+  <li>Download the newest installer and run it.</li>
+  <li>The installer says it found your existing copy and will keep your settings. Click <strong>OK</strong> and finish the install.</li>
+  <li>Open the <strong>Jellyfin Server</strong> shortcut again.</li>
+</ol><p class="tip warn">You can't go back to an older version after updating unless you have a backup from that version.</p><p>If the installer says Jellyfin is running, close it from the tray and try again.</p>
+
+<h2 id="uninstall">Uninstall Jellyfin</h2>
+<ol class="do">
+  <li>Exit Jellyfin from the tray icon.</li>
+  <li>Open Windows <em>Settings → Apps → Installed apps</em>. On Windows 10 it is called <em>Apps &amp; features</em>.</li>
+  <li>Search for <strong>Jellyfin</strong> and click <strong>Uninstall</strong>.</li>
+  <li>When asked whether to keep the data folder, choose <strong>Yes</strong> if you might reinstall later. Choose <strong>No</strong> to delete your accounts, settings and watch history as well.</li>
+</ol><p>The data folder is separate from your media folder, so your movies and shows stay where they are.</p>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/installation/windows">Windows installation</a></li>
+  <li><a href="https://jellyfin.org/docs/general/installation/advanced/windows">Windows Service (advanced)</a></li>
+  <li><a href="https://jellyfin.org/docs/general/administration/backup-and-restore">Backup and restore</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="index.html">All docs</a><a class="btn s" href="organizing-media.html">Next: Organizing your media</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

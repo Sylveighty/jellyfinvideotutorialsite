@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client apps | Home Theater 101</title>
+<meta name="description" content="Which app to use on each device, how to connect it, and how to sign in without typing a password.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Client apps">
+<meta property="og:description" content="Which app to use on each device, how to connect it, and how to sign in without typing a password.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/client-apps.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Client apps</p>
+<h1>Client apps</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#which">Which app for which device</a></li><li><a href="#address">Find your server address</a></li><li><a href="#connect">Connect an app</a></li><li><a href="#quick-connect">Sign in on a TV with Quick Connect</a></li><li><a href="#away">Watching away from home</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">A client is whatever you watch on: the phone app, the TV app or a browser. They all connect to the same server, so your place in a movie follows you between them.</p>
+
+<h2 id="which">Which app for which device</h2>
+<div class="table" tabindex="0" role="group" aria-label="Table"><table>
+<thead><tr><th scope="col">Device</th><th scope="col">What to use</th></tr></thead>
+<tbody>
+<tr><th scope="row">Android phone or tablet</th><td>Jellyfin for Android, from Google Play</td></tr>
+<tr><th scope="row">iPhone or iPad</th><td>Jellyfin Mobile, from the App Store</td></tr>
+<tr><th scope="row">Android TV or Google TV</th><td>Jellyfin for Android TV, from Google Play on the TV</td></tr>
+<tr><th scope="row">Windows, Mac or Linux computer</th><td>A web browser, nothing to install</td></tr>
+<tr><th scope="row">LG, Samsung, Roku, Fire TV or Xbox</th><td>The Jellyfin app in the device's own store</td></tr>
+</tbody></table></div><p>Store links are on the <a href="../downloads.html#apps">Downloads page</a>. For browsers, Jellyfin aims to support the two latest versions of Firefox, Chrome, Edge and Safari, so update yours if pages look broken.</p>
+
+<h2 id="address">Find your server address</h2>
+<p>Apps can often find the server by themselves. Keep the address handy in case they don't.</p><ol class="do">
+  <li>On the server PC, press <strong>Windows + R</strong>, type <code>cmd</code> and press Enter.</li>
+  <li>Type <code>ipconfig</code> and press Enter.</li>
+  <li>Find <strong>IPv4 Address</strong> under the adapter you use (<em>Ethernet</em> or <em>Wi-Fi</em>). It looks like <code>192.168.254.100</code>.</li>
+  <li>Add <code>http://</code> in front and <code>:8096</code> at the end: <code>http://192.168.254.100:8096</code>.</li>
+</ol><p class="tip"><code>localhost:8096</code> only works on the server PC itself. Other devices need the number address.</p>
+
+<h2 id="connect">Connect an app</h2>
+<ol class="do">
+  <li>Connect the device to the same router as the server PC, by Wi-Fi or cable.</li>
+  <li>Open the Jellyfin app.</li>
+  <li>Pick your server if it is listed. On Android phones the list is called <em>Available servers</em>.</li>
+  <li>If nothing is listed, type your server address and connect.</li>
+  <li>Sign in with your username and password.</li>
+</ol><p>On a computer, type the server address into the browser and sign in the same way.</p>
+
+<h2 id="quick-connect">Sign in on a TV with Quick Connect</h2>
+<p>Typing a password with a remote is slow. Quick Connect lets you approve the TV from a device where you are already signed in.</p><ol class="do">
+  <li>On the TV, choose <strong>Quick Connect</strong> on the login screen. It shows a 6-character code.</li>
+  <li>On your phone or computer, open Jellyfin and go to <strong>Settings → Quick Connect</strong>.</li>
+  <li>Type the code and confirm. The TV signs in by itself.</li>
+</ol><p>Quick Connect is on by default. If it doesn't work, check that <strong>Enable Quick Connect on this server</strong> is ticked in <strong>Dashboard → General</strong>.</p>
+
+<h2 id="away">Watching away from home</h2>
+<p>Everything here works inside your home network. Watching from outside is optional and takes more setup to do safely. Opening your server directly to the internet is not recommended. When you are ready, start with the <a href="https://jellyfin.org/docs/general/post-install/networking/">official networking guide</a>.</p>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/downloads/clients/">Official client list</a></li>
+  <li><a href="https://jellyfin.org/docs/general/clients/">Clients and supported browsers</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/quick-connect">Quick Connect</a></li>
+  <li><a href="https://jellyfin.org/docs/general/post-install/networking/">Networking</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="users.html">Previous: Users and parental controls</a><a class="btn s" href="subtitles.html">Next: Subtitles</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Libraries | Home Theater 101</title>
+<meta name="description" content="Add and edit libraries, scan for new files, and fix wrong posters with Identify.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Libraries">
+<meta property="og:description" content="Add and edit libraries, scan for new files, and fix wrong posters with Identify.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/libraries.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Libraries</p>
+<h1>Libraries</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#types">Pick the right content type</a></li><li><a href="#add">Add a library</a></li><li><a href="#edit">Edit or remove a library</a></li><li><a href="#scan">Scan for new files</a></li><li><a href="#identify">Fix a wrong title with Identify</a></li><li><a href="#reset">If Identify keeps failing</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">A library is a section of your Jellyfin home screen, like Movies or Shows. Each one points at one or more folders on your PC.</p>
+
+<h2 id="types">Pick the right content type</h2>
+<p>The content type tells Jellyfin how to read the folder, so match it to what is inside.</p><div class="table" tabindex="0" role="group" aria-label="Table"><table>
+<thead><tr><th scope="col">Content type</th><th scope="col">Use it for</th></tr></thead>
+<tbody>
+<tr><th scope="row">Movies</th><td>Films, one folder each.</td></tr>
+<tr><th scope="row">Shows</th><td>TV series and anime with seasons and episodes.</td></tr>
+<tr><th scope="row">Music</th><td>Albums and songs.</td></tr>
+<tr><th scope="row">Home Videos and Photos</th><td>Your own clips and pictures.</td></tr>
+<tr><th scope="row">Music Videos</th><td>Music videos.</td></tr>
+<tr><th scope="row">Books</th><td>E-books and audiobooks.</td></tr>
+<tr><th scope="row">Mixed Movies and Shows</th><td>One folder that holds both. Not recommended.</td></tr>
+</tbody></table></div><p class="tip warn">The video uses <strong>Mixed Movies and Shows</strong> because it is quick to show. The official docs discourage it, since titles are matched less reliably. Separate Movies and Shows libraries work better.</p>
+
+<h2 id="add">Add a library</h2>
+<ol class="do">
+  <li>Sign in with your admin account and open the menu (☰).</li>
+  <li>Go to <strong>Dashboard → Libraries → Libraries</strong>.</li>
+  <li>Click <strong>Add Media Library</strong>.</li>
+  <li>Choose the <em>Content type</em> and type a <em>Display name</em>.</li>
+  <li>Click the <strong>+</strong> next to <em>Folders</em>, pick your folder and click <strong>OK</strong>.</li>
+  <li>Leave the other options as they are and click <strong>OK</strong>. Jellyfin starts scanning.</li>
+</ol><p>A library can have more than one folder. If your movies are split between the PC and an external drive, add both folders to the same Movies library.</p>
+
+<h2 id="edit">Edit or remove a library</h2>
+<p>On the same Libraries page, click the three-dot menu (⋮) on a library:</p><div class="table" tabindex="0" role="group" aria-label="Table"><table>
+<thead><tr><th scope="col">Menu item</th><th scope="col">What it does</th></tr></thead>
+<tbody>
+<tr><th scope="row">Manage library</th><td>Add or remove folders and change settings.</td></tr>
+<tr><th scope="row">Rename</th><td>Changes the name. Jellyfin warns that this clears the posters and details it saved for that library.</td></tr>
+<tr><th scope="row">Scan library</th><td>Checks only this library for changes.</td></tr>
+<tr><th scope="row">Remove</th><td>Takes the library out of Jellyfin.</td></tr>
+</tbody></table></div><p>Picked the wrong content type? Remove the library and add it again with the right one.</p>
+
+<h2 id="scan">Scan for new files</h2>
+<p>Jellyfin watches your folders and usually adds new files by itself. If something doesn't show up:</p><ol class="do">
+  <li>Check that the file is inside a folder you added to a library.</li>
+  <li>Go to <strong>Dashboard → Libraries → Libraries</strong> and click <strong>Scan All Libraries</strong>.</li>
+  <li>Wait for the scan to finish, then go back to the home screen.</li>
+</ol>
+
+<h2 id="identify">Fix a wrong title with Identify</h2>
+<p>Use this when a movie, show or album has the wrong poster or none. You need to be signed in as an admin.</p><ol class="do">
+  <li>Find the title and click its three-dot menu (⋮).</li>
+  <li>Choose <strong>Identify</strong>.</li>
+  <li>Type the correct name. Add the year if several titles share it.</li>
+  <li>Click <strong>Search</strong> and pick the right result.</li>
+  <li>Keep <strong>Replace existing images</strong> ticked and click <strong>OK</strong>.</li>
+</ol><p>For shows, use Identify on the show itself. Single episodes don't have that option. If episodes are mixed up, check their <code>S01E01</code> numbers.</p><p><a class="btn s" href="https://youtu.be/PtSEa4Z7Sow?t=225">Watch Identify in the video (3:45)</a></p>
+
+<h2 id="reset">If Identify keeps failing</h2>
+<ol class="do">
+  <li>Move the movie or show out of your library folder.</li>
+  <li>Scan the library so Jellyfin forgets it.</li>
+  <li>Rename the folder and files using the <a href="organizing-media.html">naming examples</a>.</li>
+  <li>Move it back in and scan again.</li>
+</ol>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/server/libraries">Libraries</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/media/mixed-movies-and-shows">Mixed movies and shows</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/metadata/">Metadata</a></li>
+  <li><a href="https://jellyfin.org/docs/general/administration/troubleshooting">Troubleshooting</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="organizing-media.html">Previous: Organizing your media</a><a class="btn s" href="users.html">Next: Users and parental controls</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

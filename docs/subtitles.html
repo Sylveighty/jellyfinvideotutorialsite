@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subtitles | Home Theater 101</title>
+<meta name="description" content="How to name subtitle files so Jellyfin picks them up, including forced and hearing-impaired ones.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Subtitles">
+<meta property="og:description" content="How to name subtitle files so Jellyfin picks them up, including forced and hearing-impaired ones.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/subtitles.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Subtitles</p>
+<h1>Subtitles</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#add">Add a subtitle file</a></li><li><a href="#shows">Subtitles for TV episodes</a></li><li><a href="#labels">Extra labels</a></li><li><a href="#choose">Turn subtitles on</a></li><li><a href="#download">Let Jellyfin download them</a></li><li><a href="#problems">If subtitles look wrong</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">Some video files already have subtitles inside. This page is for subtitles that come as a separate file, like <code>.srt</code>.</p>
+
+<h2 id="add">Add a subtitle file</h2>
+<ol class="do">
+  <li>Put the subtitle in the same folder as the video.</li>
+  <li>Give it exactly the same name as the video, but keep its own ending.</li>
+  <li>Add a language code before the ending, like <code>.en</code> for English.</li>
+  <li>In Jellyfin, <a href="libraries.html#scan">scan the library</a> so the new file is picked up.</li>
+</ol><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Good Will Hunting (1997)
+├── Good Will Hunting (1997).mkv
+├── Good Will Hunting (1997).en.srt
+└── Good Will Hunting (1997).ja.srt</pre>
+
+<h2 id="shows">Subtitles for TV episodes</h2>
+<p>The rule is the same. Each episode gets its own subtitle file, next to it in the season folder.</p><pre class="tree" tabindex="0" role="group" aria-label="Example folder layout">Season 02
+├── Mushoku Tensei S02E01.mkv
+├── Mushoku Tensei S02E01.en.srt
+├── Mushoku Tensei S02E02.mkv
+└── Mushoku Tensei S02E02.en.srt</pre>
+
+<h2 id="labels">Extra labels</h2>
+<p>You can add a word to say what kind of subtitle it is. Separate each part with a dot.</p><div class="table" tabindex="0" role="group" aria-label="Table"><table>
+<thead><tr><th scope="col">Label</th><th scope="col">Meaning</th><th scope="col">Example</th></tr></thead>
+<tbody>
+<tr><th scope="row">default</th><td>Marks this as the default track.</td><td><code>Movie (2020).default.en.srt</code></td></tr>
+<tr><th scope="row">forced</th><td>Usually covers only the foreign-language parts.</td><td><code>Movie (2020).en.forced.srt</code></td></tr>
+<tr><th scope="row">sdh or cc</th><td>For deaf and hard-of-hearing viewers.</td><td><code>Movie (2020).en.sdh.srt</code></td></tr>
+</tbody></table></div><p class="tip"><code>hi</code> also works for hearing impaired, but by itself it means Hindi. Use <code>sdh</code> to avoid the mix-up.</p><p>Any other word becomes the name of that subtitle track.</p>
+
+<h2 id="choose">Turn subtitles on</h2>
+<p>Pick a language from the <strong>Subtitles</strong> drop-down on the details page before you press Play, or turn them on from the player while watching.</p>
+<p>Each person can also set a <strong>Preferred subtitle language</strong> in their own settings, under <strong>Subtitles</strong>.</p>
+
+<h2 id="download">Let Jellyfin download them</h2>
+<p>This is optional. A plugin called Open Subtitles can fetch subtitles for you. You install it from the plugin catalog in the Dashboard and enter an OpenSubtitles.com account. The <a href="https://jellyfin.org/docs/general/server/plugins/open-subtitles">official plugin page</a> has the details.</p>
+
+<h2 id="problems">If subtitles look wrong</h2>
+<ul>
+<li>Not listed at all: compare the two file names. One extra space can break the match.</li>
+<li>Out of sync: the subtitle was probably made for a different release of the video. Look for another file.</li>
+<li>Shown as empty boxes: a font for that language is missing. See the <a href="https://jellyfin.org/docs/general/administration/troubleshooting">official troubleshooting page</a>.</li>
+</ul>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/server/media/movies">Movies: external subtitles and audio tracks</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/media/shows">TV shows: external subtitles and audio tracks</a></li>
+  <li><a href="https://jellyfin.org/docs/general/server/plugins/open-subtitles">Open Subtitles plugin</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="client-apps.html">Previous: Client apps</a><a class="btn s" href="troubleshooting.html">Next: Troubleshooting and FAQ</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>

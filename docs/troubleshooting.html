@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Troubleshooting and FAQ | Home Theater 101</title>
+<meta name="description" content="Fixes for common problems with connecting, missing media, playback and logins, plus quick answers.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Troubleshooting and FAQ">
+<meta property="og:description" content="Fixes for common problems with connecting, missing media, playback and logins, plus quick answers.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/docs/troubleshooting.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html"><img src="../assets/favicon.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html" aria-current="true">Docs</a><a href="../index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<p class="crumb"><a href="index.html">Docs</a> / Troubleshooting and FAQ</p>
+<h1>Troubleshooting and FAQ</h1>
+<div class="doc">
+<nav class="toc" aria-label="On this page"><h2>On this page</h2><ul><li><a href="#first">Quick check</a></li><li><a href="#connect">Connecting</a></li><li><a href="#media">Missing or wrong media</a></li><li><a href="#playback">Playback</a></li><li><a href="#accounts">Accounts</a></li><li><a href="#faq">Common questions</a></li><li><a href="#help">Ask for help</a></li><li><a href="#learn-more">Learn more</a></li></ul></nav>
+<div class="body">
+<p class="lead">Start with the quick check below. It clears up most problems. The <a href="../index.html#help">main guide</a> has a shorter list for first-time setup.</p>
+
+<h2 id="first">Quick check</h2>
+<ol class="do">
+  <li>Is the server PC on, awake and signed in to Windows?</li>
+  <li>Is the Jellyfin icon in the tray? If not, open the <strong>Jellyfin Server</strong> shortcut.</li>
+  <li>Does <code>http://localhost:8096</code> open on the server PC? If it does, the server is fine and the problem is the network or the other device.</li>
+  <li>Is the other device connected to the same router?</li>
+</ol>
+
+<h2 id="connect">Connecting</h2>
+<details><summary>The app can't find my server</summary><p>Type the address yourself, with <code>http://</code> in front and <code>:8096</code> at the end. <a href="client-apps.html#address">Find your server address</a>.</p></details>
+<details><summary>It works on the PC but not on my phone</summary><p>Windows Firewall may be blocking it. Open <em>Windows Security → Firewall &amp; network protection → Allow an app through firewall</em> and tick Jellyfin for Private networks. Also turn off any VPN on the phone, and check that it is not on a guest Wi-Fi.</p></details>
+<details><summary>It worked yesterday, but the address stopped working</summary><p>Your router may have given the PC a new number. Run <code>ipconfig</code> again and use the new IPv4 address. Many routers can reserve an address for a device so it stays the same.</p></details>
+
+<h2 id="media">Missing or wrong media</h2>
+<details><summary>My files don't show up</summary><p>Check that they are inside a folder you added to a library and that they follow the <a href="organizing-media.html">naming examples</a>. Then click <strong>Scan All Libraries</strong>. If the files are on an external drive, check that it is plugged in.</p></details>
+<details><summary>A title has the wrong poster</summary><p>Use <a href="libraries.html#identify">Identify</a>. If it keeps going wrong, follow <a href="libraries.html#reset">the rename and rescan steps</a>.</p></details>
+<details><summary>Episodes are in the wrong order or season</summary><p>Check that each file has a number like <code>S01E05</code> and sits in a folder named <code>Season 01</code>, not <code>S01</code>.</p></details>
+<details><summary>New posters and details aren't loading</summary><p>Jellyfin downloads these from the internet, so check the connection on the server PC.</p></details>
+
+<h2 id="playback">Playback</h2>
+<details><summary>The video keeps stopping to load</summary><p>Weak Wi-Fi is a common cause. Move closer to the router, or connect the server PC with an Ethernet cable.</p></details>
+<details><summary>One video won't play, but others do</summary><p>The device may not support that file's format, so the server has to convert it while you watch, which is hard work for a slow PC. Try another device or browser first. Tuning this is optional and advanced: see the <a href="https://jellyfin.org/docs/general/post-install/transcoding/">official transcoding page</a>.</p></details>
+<details><summary>It stopped in the middle of a movie</summary><p>The PC probably went to sleep. Set sleep to <strong>Never</strong> when plugged in, as shown in <a href="../index.html#prep">Step 1</a>.</p></details>
+
+<h2 id="accounts">Accounts</h2>
+<details><summary>Someone can't sign in</summary><p>Too many wrong passwords lock an account, and the message can look like a connection problem. An admin can unlock it: <a href="users.html#password">see the steps</a>.</p></details>
+<details><summary>A new user isn't on the login screen</summary><p>New accounts are hidden there. Click <strong>Manual Login</strong> and type the name, or <a href="users.html#add">change the setting</a>.</p></details>
+<details><summary>A family member can't see a library</summary><p>Tick that library for them in the <a href="users.html#access">Access tab</a>.</p></details>
+
+<h2 id="faq">Common questions</h2>
+<details><summary>Is Jellyfin free?</summary><p>Yes. It is free and open-source software, built by volunteers.</p></details>
+<details><summary>Does it need the internet?</summary><p>Not for watching at home. Your devices talk to the PC through your router. Jellyfin does need a connection to fetch posters and details for new titles.</p></details>
+<details><summary>Does it come with movies?</summary><p>No. Jellyfin plays files you already have.</p></details>
+<details><summary>Does the PC have to stay on?</summary><p>Yes, while anyone is watching.</p></details>
+<details><summary>Can I watch away from home?</summary><p>Yes, but it is optional and takes extra setup to do safely. See the <a href="https://jellyfin.org/docs/general/post-install/networking/">official networking guide</a>.</p></details>
+
+<h2 id="help">Ask for help</h2>
+<p>If nothing here works, the Jellyfin community has places to ask, listed on the <a href="https://jellyfin.org/contact">official contact page</a>. Say which version you have, what you tried and what happened. They may ask for your log files: right-click the tray icon and choose <strong>Show Logs</strong>.</p>
+
+<h2 id="learn-more">Learn more</h2>
+<p>This page is based on these official Jellyfin docs:</p>
+<ul class="more">
+  <li><a href="https://jellyfin.org/docs/general/administration/troubleshooting">Troubleshooting</a></li>
+  <li><a href="https://jellyfin.org/docs/general/faq">Frequently asked questions</a></li>
+  <li><a href="https://jellyfin.org/docs/general/post-install/networking/">Networking</a></li>
+  <li><a href="https://jellyfin.org/docs/general/getting-help">Getting help</a></li>
+</ul>
+<nav class="pager" aria-label="More docs"><a class="btn s" href="subtitles.html">Previous: Subtitles</a><a class="btn s" href="index.html">All docs</a></nav>
+</div>
+</div>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="../index.html">Guide</a><a href="../downloads.html">Downloads</a><a href="index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+</body>
+</html>
