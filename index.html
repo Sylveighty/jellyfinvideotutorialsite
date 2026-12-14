@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your First Home Theater with Jellyfin</title>
+<meta name="claude:search" content="A beginner's step-by-step website guide to setting up a free personal home theater media server with Jellyfin on a Windows PC. A Quickstart Guide video with chapter buttons sits at the top, followed by written steps for preparing a media folder, installing Jellyfin, running the setup wizard, fixing titles and watching on a phone. Dark theme in Jellyfin's purple and blue colors, with a streaming illustration, checklists and troubleshooting tips. A Plex alternative tutorial.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#101010;--panel:#1c1c1e;--line:#2c2c30;--ink:#f1f1f3;--mute:#a7a7b0;--pur:#aa5cc3;--blu:#00a4dc;--grad:linear-gradient(120deg,#aa5cc3,#00a4dc)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5f9;--panel:#fff;--line:#e2e0ea;--ink:#16161a;--mute:#55556a;--pur:#8a3fa6;--blu:#0079a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Quicksand,sans-serif;line-height:1.1;margin:0 0 .5em}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:20px}
+a{color:var(--blu)}code{font-size:.92em;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Quicksand,sans-serif;color:var(--ink);text-decoration:none;flex:none}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--mute);text-decoration:none;font-size:14.5px;padding:8px 10px;border-radius:8px}
+.links a:hover,.links a:focus-visible{color:var(--ink);background:var(--panel)}
+@media(max-width:600px){nav .wrap{height:auto;flex-wrap:wrap;padding-block:8px}.links{margin-left:0;width:100%}}
+</style>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg width="28" height="28" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aa5cc3"/><stop offset="1" stop-color="#00a4dc"/></linearGradient></defs><path d="M24 4C18 4 2 33 5 39s35 6 38 0S30 4 24 4zm0 13c3 0 11 15 9.5 18s-17.5 3-19 0S21 17 24 17z" fill="url(#g)"/></svg>Home Theater 101</a>
+  <div class="links">
+    <a href="#video">Video</a><a href="#prep">1 Folder</a><a href="#install">2 Install</a><a href="#wizard">3 Setup</a><a href="#tidy">4 Fix &amp; play</a><a href="#watch">5 Phone</a><a href="#help">Help</a>
+  </div>
+</div></nav>
+
+<style>
+.hero{padding:56px 0 64px;background:radial-gradient(900px 500px at 85% 30%,color-mix(in srgb,var(--pur) 28%,transparent),transparent 70%),radial-gradient(700px 400px at 70% 90%,color-mix(in srgb,var(--blu) 22%,transparent),transparent 70%)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.04}
+.hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:18px;max-width:36em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--grad);color:#fff}.btn.s{border:1px solid var(--line);color:var(--ink);background:var(--panel)}
+.meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mute)}.meta b{display:block;color:var(--ink);font:700 22px Quicksand,sans-serif}
+.art{width:100%;height:auto}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{padding-top:36px}}
+</style>
+<header class="hero" id="top"><div class="wrap">
+  <div>
+    <h1>Build your own <span>Netflix</span> at home, for free</h1>
+    <p>Jellyfin turns a regular Windows PC into a media server. Put your movies, videos and music in one place, then watch them on your phone, tablet or laptop anywhere in the house. No subscriptions, no ads, no tech degree needed.</p>
+    <div class="cta"><a class="btn p" href="#video">Watch the Quickstart Guide</a><a class="btn s" href="#need">Read the steps</a></div>
+    <div class="meta"><div><b>6 min</b>Quickstart video</div><div><b>~30 min</b>for most people</div><div><b>₱0</b>Jellyfin is free</div></div>
+  </div>
+  <svg class="art" viewBox="0 0 560 400" role="img" aria-label="A PC running Jellyfin streams movies and music to another computer, a phone and a laptop">
+    <defs>
+      <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#aa5cc3"/><stop offset="1" stop-color="#00a4dc"/></linearGradient>
+      <linearGradient id="sc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d3a"/><stop offset="1" stop-color="#0c2433"/></linearGradient>
+    </defs>
+    <!-- links -->
+    <g stroke="url(#gr)" stroke-width="3" fill="none" stroke-dasharray="2 9" stroke-linecap="round">
+      <path d="M150 250 C230 250 250 120 330 110"/><path d="M150 270 C250 280 300 300 390 310"/><path d="M150 290 C210 330 210 360 250 360"/>
+    </g>
+    <!-- PC tower -->
+    <rect x="40" y="170" width="110" height="190" rx="14" fill="#1f1f24" stroke="#3a3a44" stroke-width="2"/>
+    <rect x="58" y="192" width="74" height="10" rx="5" fill="#33333d"/><rect x="58" y="210" width="74" height="10" rx="5" fill="#33333d"/>
+    <circle cx="95" cy="320" r="14" fill="none" stroke="url(#gr)" stroke-width="4"/>
+    <text x="95" y="388" text-anchor="middle" fill="#a7a7b0" font-family="Quicksand" font-weight="600" font-size="15">Your PC (the server)</text>
+    <!-- desktop monitor -->
+    <rect x="320" y="30" width="220" height="140" rx="12" fill="#1f1f24" stroke="#3a3a44" stroke-width="2"/>
+    <rect x="332" y="42" width="196" height="116" rx="6" fill="url(#sc)"/>
+    <g fill="#ffffff" opacity=".9"><rect x="344" y="56" width="38" height="56" rx="4" fill="#aa5cc3"/><rect x="390" y="56" width="38" height="56" rx="4" fill="#00a4dc"/><rect x="436" y="56" width="38" height="56" rx="4" fill="#6c7bd9"/><rect x="482" y="56" width="34" height="56" rx="4" fill="#c46fa8"/></g>
+    <rect x="344" y="124" width="120" height="8" rx="4" fill="#ffffff" opacity=".7"/><rect x="344" y="138" width="80" height="6" rx="3" fill="#ffffff" opacity=".35"/>
+    <rect x="410" y="170" width="40" height="10" fill="#2a2a30"/><rect x="385" y="180" width="90" height="8" rx="4" fill="#2a2a30"/>
+    <text x="430" y="210" text-anchor="middle" fill="#a7a7b0" font-family="Quicksand" font-weight="600" font-size="15">Another computer</text>
+    <!-- laptop -->
+    <rect x="392" y="250" width="140" height="88" rx="8" fill="#1f1f24" stroke="#3a3a44" stroke-width="2"/>
+    <rect x="402" y="260" width="120" height="68" rx="4" fill="url(#sc)"/>
+    <circle cx="462" cy="294" r="16" fill="url(#gr)"/><polygon points="456,285 456,303 471,294" fill="#fff"/>
+    <path d="M378 338 h168 l-10 12 h-148z" fill="#2a2a30"/>
+    <text x="462" y="376" text-anchor="middle" fill="#a7a7b0" font-family="Quicksand" font-weight="600" font-size="15">Laptop</text>
+    <!-- phone -->
+    <rect x="250" y="300" width="58" height="96" rx="12" fill="#1f1f24" stroke="#3a3a44" stroke-width="2" transform="translate(0 -40)"/>
+    <rect x="257" y="270" width="44" height="76" rx="6" fill="url(#sc)"/>
+    <g fill="url(#gr)"><rect x="265" y="290" width="4" height="22" rx="2"/><rect x="273" y="282" width="4" height="38" rx="2"/><rect x="281" y="294" width="4" height="16" rx="2"/><rect x="289" y="286" width="4" height="30" rx="2"/></g>
+    <text x="279" y="378" text-anchor="middle" fill="#a7a7b0" font-family="Quicksand" font-weight="600" font-size="15">Phone</text>
+  </svg>
+</div></header>
+
+
+<style>
+section{padding:64px 0;border-top:1px solid var(--line)}
+.lead{color:var(--mute);max-width:44em;font-size:17.5px;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h3{margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:15.5px}.card p+p{margin-top:8px}
+.ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pur) 18%,transparent);margin-bottom:12px}
+.ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.vid{grid-template-columns:1fr}}
+.pw{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.pw iframe,#qs,.ytfb,.ytfb img{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytfb img{object-fit:cover;opacity:.75}
+.ytfb span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--grad);color:#fff;font:700 17px Quicksand,sans-serif;padding:14px 22px;border-radius:999px;text-decoration:none}
+.chap{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.chap a.cb{text-decoration:none;width:100%;display:grid;grid-template-columns:62px minmax(0,1fr);gap:2px 12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px;color:var(--ink);font:inherit;cursor:pointer;min-height:44px}
+.chap a.cb:hover,.chap a.cb:focus-visible{border-color:var(--blu);outline:none}
+.chap a.cb.on{border-color:var(--pur);background:color-mix(in srgb,var(--pur) 14%,var(--panel))}
+.chap .t{grid-row:span 2;font:700 15px Quicksand,sans-serif;color:var(--blu)}
+.chap strong{font:600 16px Quicksand,sans-serif}.chap small{color:var(--mute);font-size:13.5px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:36px;align-items:start}
+@media(max-width:860px){.step{grid-template-columns:1fr}}
+.num{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad);color:#fff;font:700 20px Quicksand,sans-serif;margin-bottom:14px}
+.seek{text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;margin:0 0 18px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px "Noto Sans",sans-serif;cursor:pointer}
+.seek:hover,.seek:focus-visible{border-color:var(--blu);outline:none}
+.seek::before{content:"";border-left:9px solid var(--blu);border-block:6px solid transparent}
+ol.do{padding-left:0;list-style:none;counter-reset:d;margin:0}
+ol.do li{counter-increment:d;position:relative;padding:0 0 16px 42px}
+ol.do li::before{content:counter(d);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font:700 14px Quicksand,sans-serif;color:var(--blu)}
+.tip{border-left:4px solid var(--blu);background:color-mix(in srgb,var(--blu) 10%,var(--panel));padding:14px 16px;border-radius:0 12px 12px 0;margin:8px 0 0;font-size:15.5px}
+.warn{border-left-color:#e8a33d;background:color-mix(in srgb,#e8a33d 10%,var(--panel))}
+.side{display:grid;gap:16px}
+.extra h3::before{content:"Extra: ";color:var(--pur)}
+pre.tree{margin:10px 0 0;font-size:13.5px}
+</style>
+
+<section id="video"><div class="wrap">
+  <h2>Quickstart Guide</h2>
+  <p class="lead">Watch the whole setup in under six minutes: preparing a media folder, installing Jellyfin, running the setup wizard, fixing a missing poster, and opening the library on an Android phone. Each step below follows the same order, with a button to jump to that part of the video and extra tips the video doesn't cover.</p>
+  <div class="vid">
+    <div class="pw"><div id="qs"><a class="ytfb" href="https://youtu.be/PtSEa4Z7Sow" target="_blank" rel="noopener"><img src="poster.jpg" alt="Quickstart Guide video preview"><span>Watch on YouTube</span></a></div></div>
+    <ol class="chap" id="chap"></ol>
+  </div>
+</div></section>
+
+<section id="need"><div class="wrap">
+  <h2>What you need</h2>
+  <p class="lead">Nothing fancy. If your computer can play a movie, it can run Jellyfin.</p>
+  <div class="grid">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>A Windows 10 or 11 PC</h3><p>This becomes your server. It has to stay on whenever you want to watch.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4z"/><path d="M4 7l3-3h10l3 3"/></svg></div><h3>Your media files</h3><p>Movies, shows, home videos or music already saved on the PC or an external drive.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 13a10 10 0 0 1 14 0M8.5 16.5a5 5 0 0 1 7 0"/><circle cx="12" cy="20" r="1"/></svg></div><h3>Home Wi-Fi</h3><p>The PC and the devices you watch on must be connected to the same router.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>A device to watch on</h3><p>An Android phone or tablet, an iPhone or iPad, or any computer with a web browser.</p></div>
+  </div>
+</div></section>
+
+<section id="prep"><div class="wrap step">
+  <div>
+    <span class="num">1</span>
+    <h2>Prepare your media folder</h2>
+    <a class="seek" data-t="0" href="https://youtu.be/PtSEa4Z7Sow?t=0" target="_blank" rel="noopener">Watch this part (0:00)</a>
+    <p class="lead">Jellyfin reads folder and file names to find the right title, poster and description. A few minutes of tidying here saves fixing things later.</p>
+    <ol class="do">
+      <li><strong>Make one folder for your media.</strong> The video uses a folder called <code>movies_shows</code> on the Desktop. Any location works, like <code>D:\Media</code>.</li>
+      <li><strong>Give each movie its own folder</strong> named with the title and year in brackets, like <code>Good Will Hunting (1997)</code>. Put the movie file inside it. In the video, the Spider-Man file is moved into a new <code>Spiderman No Way Home (2021)</code> folder.</li>
+      <li><strong>Keep each show in one folder</strong> with its episodes inside. Episode names with <code>S02E01</code> (season 2, episode 1) are matched best.</li>
+      <li><strong>Avoid special symbols</strong> like <code>&lt; &gt; : " / \ | ? *</code> in names.</li>
+    </ol>
+    <pre class="tree">movies_shows
+├── Good Will Hunting (1997)
+│   └── Good Will Hunting (1997).mkv
+├── Spiderman No Way Home (2021)
+│   └── Spiderman No Way Home (2021).mkv
+└── Mushoku Tensei (2021)
+    └── Season 02
+        ├── Mushoku Tensei S02E01.mkv
+        └── Mushoku Tensei S02E02.mkv</pre>
+  </div>
+  <div class="side">
+    <div class="card extra"><h3>Keep the PC awake</h3><p>Open <em>Settings → System → Power</em> and set sleep to <strong>Never</strong> when plugged in. A sleeping PC stops your movie. On a laptop, also set closing the lid to <strong>Do nothing</strong>.</p></div>
+    <div class="card extra"><h3>Separate folders for bigger collections</h3><p>One mixed folder is fine to start, like in the video. As your collection grows, splitting it into <code>Movies</code>, <code>Shows</code> and <code>Music</code> folders gives each its own library with proper sorting.</p></div>
+    <div class="card extra"><h3>Subtitles and specials</h3><p>Put a subtitle file next to the video with the same name, like <code>Good Will Hunting (1997).en.srt</code>. Specials and OVAs of a show go in a <code>Season 00</code> folder.</p></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap step">
+  <div>
+    <span class="num">2</span>
+    <h2>Install and open Jellyfin</h2>
+    <a class="seek" data-t="65" href="https://youtu.be/PtSEa4Z7Sow?t=65" target="_blank" rel="noopener">Watch this part (1:05)</a>
+    <p class="lead">Jellyfin comes as a normal Windows installer.</p>
+    <ol class="do">
+      <li>Download the latest stable installer (the <code>.exe</code> file) from <a href="https://jellyfin.org/downloads/windows">jellyfin.org/downloads/windows</a> and open it. Click <strong>Yes</strong> if Windows asks for permission.</li>
+      <li>On the setup type screen, keep <strong>Basic Install (Recommended)</strong> selected and click <strong>Next</strong>.</li>
+      <li>Leave the folder and install locations as they are, then click <strong>Install</strong> and wait for it to finish.</li>
+      <li>If a Windows Firewall pop-up appears, tick <strong>Private networks</strong> and click <strong>Allow access</strong>, so your phone can find the server.</li>
+      <li>Open the <strong>Jellyfin Server</strong> shortcut. A Jellyfin icon appears in the taskbar tray (click the <strong>^</strong> arrow to see it). Right-click it and choose <strong>Open Jellyfin</strong>.</li>
+    </ol>
+    <p class="tip warn">Don't pick "Install as a Service". The installer marks it as not recommended, and the official guide says it breaks some features.</p>
+  </div>
+  <div class="side">
+    <div class="card extra"><h3>Start with Windows</h3><p>In the same tray menu, make sure <strong>Autostart</strong> is ticked. Jellyfin then starts by itself every time the PC turns on.</p></div>
+    <div class="card extra"><h3>Updating later</h3><p>To update, right-click the tray icon and choose <strong>Exit</strong>, then download and run the new installer the same way. Your libraries and account stay.</p></div>
+  </div>
+</div></section>
+
+<section id="wizard"><div class="wrap step">
+  <div>
+    <span class="num">3</span>
+    <h2>Run the setup wizard</h2>
+    <a class="seek" data-t="150" href="https://youtu.be/PtSEa4Z7Sow?t=150" target="_blank" rel="noopener">Watch this part (2:30)</a>
+    <p class="lead">Your browser opens to <code>http://localhost:8096</code>, where a short wizard sets everything up.</p>
+    <ol class="do">
+      <li><strong>Welcome.</strong> Give your server a name (the video uses <em>EIGHTY</em>), pick your language and click <strong>Next</strong>. This name is what your phone will show later.</li>
+      <li><strong>Tell us about yourself.</strong> Enter a username and a password twice. This is your admin account, so don't forget it.</li>
+      <li><strong>Set up your media libraries.</strong> Click <strong>Add Media Library</strong>. For one mixed folder like the video, set <em>Content type</em> to <strong>Mixed Movies and Shows</strong>. Type a display name, like <em>Movies+Shows</em>.</li>
+      <li>Click the <strong>+</strong> next to <em>Folders</em> and pick your media folder. You can paste the folder path from File Explorer's address bar into the <em>Folder</em> box. Click <strong>OK</strong>, then <strong>OK</strong> again to save the library, then <strong>Next</strong>.</li>
+      <li><strong>Set up remote access.</strong> Keep <strong>Allow remote connections to this server</strong> ticked so other devices at home can connect. Click <strong>Next</strong>, then <strong>Finish</strong>.</li>
+      <li><strong>Sign in</strong> with the account you just made. Jellyfin starts scanning your folder and downloading posters.</li>
+    </ol>
+  </div>
+  <div class="side">
+    <div class="card extra"><h3>Using separate folders?</h3><p>Add one library per folder instead: content type <strong>Movies</strong> for movies, <strong>Shows</strong> for TV shows, <strong>Music</strong> for music and <strong>Home Videos and Photos</strong> for your own clips.</p></div>
+    <div class="card extra"><h3>Adding folders later</h3><p>Open the menu (☰), go to <strong>Dashboard → Libraries</strong> and click <strong>Add Media Library</strong>. New files dropped into an existing folder show up on their own, or click <strong>Scan All Libraries</strong> to check right away.</p></div>
+    <div class="card extra"><h3>Accounts for family</h3><p>In <strong>Dashboard → Users</strong>, click <strong>+</strong> to give each person their own login, with their own watch history and favorites.</p></div>
+  </div>
+</div></section>
+
+<section id="tidy"><div class="wrap step">
+  <div>
+    <span class="num">4</span>
+    <h2>Fix titles and press play</h2>
+    <a class="seek" data-t="225" href="https://youtu.be/PtSEa4Z7Sow?t=225" target="_blank" rel="noopener">Watch this part (3:45)</a>
+    <p class="lead">Most titles get a poster on their own. If one shows up blank, like Spider-Man in the video, tell Jellyfin what it is.</p>
+    <ol class="do">
+      <li>Open your library. Find the title with no poster.</li>
+      <li>Click its three-dot menu (⋮) and choose <strong>Identify</strong>.</li>
+      <li>Type the title in <em>Name</em> (the year helps too) and click <strong>Search</strong>.</li>
+      <li>Click the correct result, keep <strong>Replace existing images</strong> ticked and click <strong>OK</strong>. The poster and details appear.</li>
+      <li>Click any title to see its details, then press <strong>Play</strong>. It plays right in the browser.</li>
+    </ol>
+    <a class="seek" data-t="270" href="https://youtu.be/PtSEa4Z7Sow?t=270" target="_blank" rel="noopener">Watch playback (4:30)</a>
+  </div>
+  <div class="side">
+    <div class="card extra"><h3>Still wrong after Identify?</h3><p>Rename the folder to the exact title and year, like <code>Spider-Man No Way Home (2021)</code>, then run <strong>Scan All Libraries</strong> from the Dashboard.</p></div>
+    <div class="card extra"><h3>Choose subtitles</h3><p>On the details page, use the <strong>Subtitles</strong> drop-down to pick a language before playing, or turn them on from the player during playback.</p></div>
+  </div>
+</div></section>
+
+<section id="watch"><div class="wrap step">
+  <div>
+    <span class="num">5</span>
+    <h2>Watch on your phone</h2>
+    <a class="seek" data-t="295" href="https://youtu.be/PtSEa4Z7Sow?t=295" target="_blank" rel="noopener">Watch this part (4:55)</a>
+    <p class="lead">Your phone needs to be on the same Wi-Fi as the PC. First, find the PC's address in case the app doesn't find it by itself.</p>
+    <ol class="do">
+      <li>On the PC, press <strong>Windows + R</strong>, type <code>cmd</code> and press Enter. Type <code>ipconfig</code> and press Enter.</li>
+      <li>Under your network adapter (<em>Ethernet</em> or <em>Wi-Fi</em>), find <strong>IPv4 Address</strong>. In the video it's <code>192.168.254.100</code>. Your server address is that number with <code>:8096</code> at the end: <code>http://192.168.254.100:8096</code>.</li>
+      <li>On your phone, install <strong>Jellyfin</strong> from the Google Play Store (or the App Store on iPhone) and open it.</li>
+      <li>Under <em>Available servers</em>, tap your server's name. If it isn't listed, type the address from step 2.</li>
+      <li>Sign in with your username and password. Your library is there, and <strong>Continue Watching</strong> picks up where you stopped on the PC.</li>
+    </ol>
+    <a class="seek" data-t="310" href="https://youtu.be/PtSEa4Z7Sow?t=310" target="_blank" rel="noopener">Watch the phone part (5:10)</a>
+  </div>
+  <div class="side">
+    <div class="card extra"><h3>Battery optimization prompt</h3><p>On Android, the app may ask to turn off battery optimization, as in the video. Allowing it keeps playback from stopping when the screen is off.</p></div>
+    <div class="card extra"><h3>Too many addresses in ipconfig?</h3><p>Ignore adapters that say <em>Media disconnected</em>, and VPN ones like Tailscale or ZeroTier. Use the IPv4 address under the adapter you're actually connected with, which usually starts with <code>192.168.</code></p></div>
+    <div class="card extra"><h3>Other devices</h3><p>On a laptop or another computer, just type the server address into a browser. Android TV and Google TV also have a Jellyfin app that connects the same way.</p></div>
+  </div>
+</div></section>
+
+<section id="help"><div class="wrap">
+<style>
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px;max-width:820px}
+summary{cursor:pointer;font:600 17px Quicksand,sans-serif;padding:16px 0;min-height:44px}
+summary:focus-visible{outline:2px solid var(--blu);outline-offset:4px;border-radius:6px}
+details p{margin:0 0 16px;color:var(--mute)}
+</style>
+  <h2>Something not working?</h2>
+  <p class="lead">The most common beginner problems, and how to fix them.</p>
+  <details><summary>My phone can't find the server</summary><p>Check that both are on the same Wi-Fi, the PC is on and awake, and the Jellyfin icon is in the tray. If you clicked Cancel on the firewall pop-up, open <em>Windows Security → Firewall &amp; network protection → Allow an app through firewall</em> and tick Jellyfin for Private networks.</p></details>
+  <details><summary>A title has the wrong poster or none</summary><p>Use <strong>Identify</strong> from Step 4, or rename the folder to the exact title and year and rescan.</p></details>
+  <details><summary>New files don't show up</summary><p>Make sure they're inside the folder you added as a library, then click <strong>Scan All Libraries</strong> in the Dashboard.</p></details>
+  <details><summary>Playback stopped in the middle</summary><p>The PC probably went to sleep. Set sleep to Never (Step 1). If it keeps buffering, move the PC closer to the router or use an Ethernet cable.</p></details>
+  <details><summary>Jellyfin isn't running after a restart</summary><p>Open the <strong>Jellyfin Server</strong> shortcut, then tick <strong>Autostart</strong> in the tray menu so it starts on its own next time.</p></details>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer b{color:var(--ink);font-family:Quicksand,sans-serif}
+</style>
+<footer><div class="wrap">
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.</div>
+</div></footer>
+
+
+<script>
+{
+  const ID='PtSEa4Z7Sow';
+  const C=[[0,'Prepare your media folder','Sorting movies and shows into folders'],[65,'Install Jellyfin','Basic Install, then finish'],[115,'Open Jellyfin','Tray icon, then Open Jellyfin'],[150,'Setup wizard','Server name, account, library, remote access'],[225,'Fix a missing poster','Identify the right title'],[270,'Play in the browser','Details page and playback'],[295,'Find your server address','ipconfig and the IPv4 address'],[310,'Watch on your phone','Android app, sign in, Continue Watching']];
+  const ol=document.getElementById('chap');
+  const f=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+  ol.innerHTML=C.map(c=>`<li><a class="cb" data-t="${c[0]}" href="https://youtu.be/${ID}?t=${c[0]}" target="_blank" rel="noopener"><span class="t">${f(c[0])}</span><strong>${c[1]}</strong><small>${c[2]}</small></a></li>`).join('');
+  let P=null;
+  const go=(t,e)=>{if(!P)return;e.preventDefault();P.seekTo(t,true);P.playVideo()};
+  ol.addEventListener('click',e=>{const b=e.target.closest('a');if(b)go(+b.dataset.t,e)});
+  document.querySelectorAll('.seek').forEach(b=>b.addEventListener('click',e=>{if(!P)return;document.getElementById('video').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});go(+b.dataset.t,e)}));
+  const bs=[...ol.querySelectorAll('a')];
+  window.onYouTubeIframeAPIReady=()=>{
+    const pl=new YT.Player('qs',{videoId:ID,playerVars:{rel:0,playsinline:1},events:{onReady:()=>{P=pl;setInterval(()=>{const t=P.getCurrentTime?P.getCurrentTime():0;let k=0;C.forEach((c,i)=>{if(t>=c[0])k=i});bs.forEach((b,i)=>b.classList.toggle('on',i===k))},1000)}}});
+  };
+  const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.body.appendChild(sc);
+}
+</script>
+</body>
+</html>
