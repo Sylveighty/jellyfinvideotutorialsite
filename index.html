@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Your First Home Theater with Jellyfin</title>
-<meta name="description" content="Turn a Windows PC into your own media server with Jellyfin. A 6-minute video, five written steps and beginner docs for your first home theater.">
+<meta name="description" content="Turn a Windows PC into your own media server with Jellyfin. A 3-minute video, five written steps and beginner docs for your first home theater.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Your First Home Theater with Jellyfin">
-<meta property="og:description" content="Turn a Windows PC into your own media server with Jellyfin. A 6-minute video, five written steps and beginner docs for your first home theater.">
+<meta property="og:description" content="Turn a Windows PC into your own media server with Jellyfin. A 3-minute video, five written steps and beginner docs for your first home theater.">
 <meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/">
 <meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
 <meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
@@ -34,6 +34,7 @@ html{scroll-padding-top:64px}
 .pw a:focus-visible{outline-offset:-6px}
 .step .btn{margin:0 0 18px 8px}
 @media(max-width:420px){.step .btn{margin-left:0}}
+.why-link{margin:18px 0 0;font-size:16px}
 .hero{padding:56px 0 64px;background:radial-gradient(900px 500px at 85% 30%,color-mix(in srgb,var(--pur) 28%,transparent),transparent 70%),radial-gradient(700px 400px at 70% 90%,color-mix(in srgb,var(--blu) 22%,transparent),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.04}
@@ -71,7 +72,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 <header class="site"><div class="wrap">
   <a class="brand" href="index.html"><img src="assets/jellyfin-logo.svg" width="28" height="28" alt="">Home Theater 101</a>
   <nav class="links" aria-label="Main">
-    <a href="index.html" aria-current="page">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a><a href="#help">Help</a>
+    <a href="why.html">Why</a><a href="index.html" aria-current="page">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a><a href="#help">Help</a>
   </nav>
 </div></header>
 <nav class="jump" aria-label="Steps in this guide"><div class="wrap">
@@ -84,6 +85,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
     <h1>Build your own <span>Netflix</span> at home, for free</h1>
     <p>Jellyfin turns a regular Windows PC into a media server. Put your movies, videos and music in one place, then watch them on your phone, tablet or laptop anywhere in the house. No subscriptions, no ads, no tech degree needed.</p>
     <div class="cta"><a class="btn p" href="#video">Watch the Quickstart Guide</a><a class="btn s" href="downloads.html">Download Jellyfin</a><a class="btn s" href="#need">Read the steps</a></div>
+    <p class="why-link">New to this? <a href="why.html">Why run your own media server</a></p>
     <div class="meta"><div><b>3 min</b>Quickstart video</div><div><b>~30 min</b>for most people</div><div><b>₱0</b>Jellyfin is free</div></div>
   </div>
   <svg class="art" viewBox="0 0 560 400" role="img" aria-label="A PC running Jellyfin streams movies and music to another computer, a phone and a laptop">
@@ -124,7 +126,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 
 <section id="video"><div class="wrap">
   <h2>Quickstart Guide</h2>
-  <p class="lead">Watch the whole setup in under three minutes: preparing a media folder, installing Jellyfin, running the setup wizard, fixing a missing poster, and opening the library on an Android phone. Each step below follows the same order, with a button to jump to that part of the video and extra tips the video doesn't cover.</p>
+  <p class="lead">Watch the whole setup in under three minutes. It covers preparing a media folder, installing Jellyfin, the setup wizard, fixing a missing poster, and watching on an Android phone. Each step below follows the same order, with a button to jump to that part of the video and extra tips the video doesn't cover.</p>
   <div class="vid">
     <div class="pw"><div id="qs"><a class="ytfb" href="https://youtu.be/7p8yElCo4sE" target="_blank" rel="noopener"><img src="poster.jpg" alt="Quickstart Guide video preview"><span>Watch on YouTube</span></a></div></div>
     <ol class="chap" id="chap"></ol>
@@ -210,7 +212,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
     </ol>
   </div>
   <div class="side">
-    <div class="card extra"><h3>Using separate folders?</h3><p>The video uses a mixed library to keep things short, but Jellyfin discourages that type because titles are matched less reliably. For better results, add one library per folder: content type <strong>Movies</strong> for movies, <strong>Shows</strong> for TV shows, <strong>Music</strong> for music and <strong>Home Videos and Photos</strong> for your own clips.</p></div>
+    <div class="card extra"><h3>Using separate folders?</h3><p>The video uses a mixed library to keep things short, but Jellyfin discourages that type because titles are matched less reliably. For better results, add one library per folder. Use content type <strong>Movies</strong> for movies, <strong>Shows</strong> for TV shows, <strong>Music</strong> for music and <strong>Home Videos and Photos</strong> for your own clips.</p></div>
     <div class="card extra"><h3>Adding folders later</h3><p>Open the menu (☰), go to <strong>Dashboard → Libraries → Libraries</strong> and click <strong>Add Media Library</strong>. New files dropped into an existing folder usually show up on their own, or click <strong>Scan All Libraries</strong> to check right away. <a href="docs/libraries.html">More on libraries</a>.</p></div>
     <div class="card extra"><h3>Accounts for family</h3><p>In <strong>Dashboard → Users</strong>, click <strong>+</strong> to give each person their own login, with their own watch history and favorites. <a href="docs/users.html">Set up accounts and parental controls</a>.</p></div>
   </div>
@@ -261,7 +263,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 <section id="help"><div class="wrap">
   <h2>Something not working?</h2>
   <p class="lead">The most common beginner problems, and how to fix them.</p>
-  <details><summary>My phone can't find the server</summary><p>Check that both are on the same Wi-Fi, the PC is on and awake, and the Jellyfin icon is in the tray. If you clicked Cancel on the firewall pop-up, open <em>Windows Security → Firewall &amp; network protection → Allow an app through firewall</em> and tick Jellyfin for Private networks.</p></details>
+  <details><summary>My phone can't find the server</summary><p>Check that both are on the same Wi-Fi, the PC is on and awake, and the Jellyfin icon is in the tray. Did you click Cancel on the firewall pop-up? Then open <em>Windows Security → Firewall &amp; network protection → Allow an app through firewall</em> and tick Jellyfin for Private networks.</p></details>
   <details><summary>A title has the wrong poster or none</summary><p>Use <strong>Identify</strong> from Step 4, or rename the folder to the exact title and year and rescan.</p></details>
   <details><summary>New files don't show up</summary><p>Make sure they're inside the folder you added as a library, then click <strong>Scan All Libraries</strong> in the Dashboard.</p></details>
   <details><summary>Playback stopped in the middle</summary><p>The PC probably went to sleep. Set sleep to Never (Step 1). If it keeps buffering, move the PC closer to the router or use an Ethernet cable.</p></details>
@@ -271,7 +273,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
 </main>
 
 <footer><div class="wrap">
-  <nav class="foot-links" aria-label="Footer"><a href="index.html">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a></nav>
+  <nav class="foot-links" aria-label="Footer"><a href="why.html">Why</a><a href="index.html">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a></nav>
   <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
   <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.<br>Jellyfin logo by the <a href="https://github.com/jellyfin/jellyfin-ux">Jellyfin contributors</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</div>
 </div></footer>

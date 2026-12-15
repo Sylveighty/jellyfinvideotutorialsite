@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why host your own media server? | Home Theater 101</title>
+<meta name="description" content="Why run your own media server at home: keep the movies and videos you already own, skip the monthly fee, and watch on every screen in the house.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Why host your own media server?">
+<meta property="og:description" content="Why run your own media server at home: keep the movies and videos you already own, skip the monthly fee, and watch on every screen in the house.">
+<meta property="og:url" content="https://sylveighty.github.io/jellyfinvideotutorialsite/why.html">
+<meta property="og:image" content="https://sylveighty.github.io/jellyfinvideotutorialsite/poster.jpg">
+<meta property="og:image:alt" content="A frame from the Quickstart video, fixing a movie poster in Jellyfin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="assets/icon-192.png" sizes="192x192" type="image/png">
+<link rel="icon" href="assets/jellyfin-logo.svg?v=2" sizes="any" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.why-hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:48px;align-items:center;padding-bottom:8px}
+.why-hero h1{font-size:clamp(36px,5.6vw,60px);line-height:1.04;max-width:12em}
+.why-hero .lead{font-size:18.5px;margin:0}
+.need{padding:24px}
+.need h2{font-size:22px;margin-bottom:12px}
+.need ul{list-style:none;margin:0 0 16px;padding:0}
+.need li{padding:10px 0;border-bottom:1px solid var(--line)}
+.need li:last-child{border-bottom:0}
+.need li span{display:block;color:var(--mute);font-size:16px}
+.reasons{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 48px;counter-reset:r}
+.reasons li{counter-increment:r;align-content:start;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 16px}
+.reasons li::before{content:counter(r);grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--grad-solid);color:#fff;font:700 20px Quicksand,sans-serif}
+.reasons h3{margin:8px 0 6px}
+.reasons p{margin:0;color:var(--mute);max-width:34em}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fit .card ul{margin:0;padding-left:20px;color:var(--mute);max-width:34em}
+.fit .card li{margin-bottom:8px}
+#fit .tip{margin-top:20px}
+.fit .yes{border-color:color-mix(in srgb,var(--blu) 45%,var(--line))}
+.ready{text-align:left;padding:32px;border-color:color-mix(in srgb,var(--pur) 55%,var(--line))}
+.ready h2{margin-bottom:8px}
+.ready p{color:var(--mute);margin:0;max-width:34em}
+@media(max-width:860px){.why-hero,.reasons,.fit{grid-template-columns:1fr}.why-hero{gap:32px}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap">
+  <a class="brand" href="index.html"><img src="assets/jellyfin-logo.svg" width="28" height="28" alt="">Home Theater 101</a>
+  <nav class="links" aria-label="Main">
+    <a href="why.html" aria-current="page">Why</a><a href="index.html">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a><a href="index.html#help">Help</a>
+  </nav>
+</div></header>
+
+<main id="main" class="page" tabindex="-1"><div class="wrap">
+<div class="why-hero">
+  <div>
+    <h1>Your movies, on your own server</h1>
+    <p class="lead">Streaming apps rent you a catalog that can change any month. A home media server plays the movies, shows, music and videos you already have, on every screen in your house, with no monthly fee.</p>
+    <div class="cta"><a class="btn p" href="index.html#need">Start the setup guide</a><a class="btn s" href="index.html#video">Watch the 3-minute video</a></div>
+  </div>
+  <aside class="card need" aria-labelledby="need-title">
+    <h2 id="need-title">What it takes</h2>
+    <ul>
+      <li>A Windows PC you already have<span>It stays on while you watch.</span></li>
+      <li>Your own media files<span>Movies, shows, music or home videos.</span></li>
+      <li>Your home Wi-Fi<span>Phones and TVs connect through it.</span></li>
+      <li>About 30 minutes<span>For most people, following the guide.</span></li>
+    </ul>
+    <a href="index.html#need">See the full checklist</a>
+  </aside>
+</div>
+
+<section id="reasons" aria-labelledby="reasons-title">
+<h2 id="reasons-title">Why people run their own</h2>
+<p class="lead">A media server is a program on your PC that organizes your files and streams them to your other devices. This guide uses Jellyfin, which is free.</p>
+<ol class="reasons">
+  <li><h3>What you have stays yours</h3><p>Titles on streaming services come and go as licenses change. A file on your drive stays in your library until you delete it.</p></li>
+  <li><h3>No monthly fee</h3><p>Jellyfin is free, with no paid version and no ads. What you pay for is the PC you already own, storage space and electricity.</p></li>
+  <li><h3>One library for everything</h3><p>Movies, shows, music, home videos and photos sit together, with posters and descriptions. That includes the family videos no service will ever have.</p></li>
+  <li><h3>Every screen in the house</h3><p>Watch on a phone, tablet, laptop or smart TV. Stop a movie on one device and pick it up on another from <strong>Continue Watching</strong>.</p></li>
+  <li><h3>Private, and works offline</h3><p>Accounts live on your own PC, and signing in doesn't go through an outside company. At home it keeps working when the internet is down. It only goes online to fetch posters and details.</p></li>
+  <li><h3>A profile for each person</h3><p>Everyone gets their own watch history. You choose which libraries each person sees, and can set rating limits and viewing hours for kids.</p></li>
+</ol>
+</section>
+
+<section id="compare" aria-labelledby="compare-title">
+<h2 id="compare-title">Streaming app or your own server?</h2>
+<p class="lead">They do different jobs, and plenty of people use both. Here is how they compare.</p>
+<div class="table" tabindex="0" role="group" aria-label="Comparison table"><table>
+<thead><tr><th scope="col"></th><th scope="col">Streaming app</th><th scope="col">Your own server</th></tr></thead>
+<tbody>
+<tr><th scope="row">What you can watch</th><td>Their catalog, which changes over time</td><td>The files you have</td></tr>
+<tr><th scope="row">New releases</th><td>Yes, if the service has them</td><td>Only if you have the file</td></tr>
+<tr><th scope="row">Your home videos</th><td>No</td><td>Yes</td></tr>
+<tr><th scope="row">Monthly cost</th><td>A subscription</td><td>None for the software. You pay for storage and power.</td></tr>
+<tr><th scope="row">Internet down at home</th><td>Stops working</td><td>Keeps playing</td></tr>
+<tr><th scope="row">Your watch history</th><td>Kept by the company</td><td>Kept on your PC</td></tr>
+<tr><th scope="row">Getting started</th><td>Make an account</td><td>About 30 minutes with the guide</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="fit" aria-labelledby="fit-title">
+<h2 id="fit-title">Is it for you?</h2>
+<div class="fit">
+  <div class="card yes"><h3>A good fit if</h3><ul>
+    <li>You have movies, shows, music or home videos saved as files.</li>
+    <li>You have a PC that can stay on while people watch.</li>
+    <li>Several people at home want to watch on different screens.</li>
+    <li>You're curious how home networks work. Setting it up teaches the basics, like finding your PC's IP address.</li>
+  </ul></div>
+  <div class="card"><h3>Maybe not yet if</h3><ul>
+    <li>You mostly watch the newest shows as they come out. A server can't play what you don't have.</li>
+    <li>Your only computer is a laptop you take with you.</li>
+    <li>Your drive is nearly full. Videos take a lot of space.</li>
+    <li>You mainly want to watch away from home. That is possible, but it is an optional, more advanced setup.</li>
+  </ul></div>
+</div>
+<p class="tip">Use it for media you have the right to use. That means videos you made, music you bought, and copies of your own discs where your country's laws allow it.</p>
+</section>
+
+<section id="jellyfin" aria-labelledby="jellyfin-title">
+<h2 id="jellyfin-title">Why this guide uses Jellyfin</h2>
+<p class="lead">There are other media servers. Jellyfin suits a first setup because it is free and open-source, built by volunteers, and needs no online account with any company. It has official apps for Android, iPhone, Android TV and several smart TVs, and works in any modern browser.</p>
+<p><a href="downloads.html">See all the official downloads</a></p>
+</section>
+
+<section aria-labelledby="ready-title">
+<div class="card ready">
+  <h2 id="ready-title">Ready to try it?</h2>
+  <p>The guide walks you through it with a short video, five steps and fixes for common problems.</p>
+  <div class="cta"><a class="btn p" href="index.html#need">Start the setup guide</a><a class="btn s" href="downloads.html">Download Jellyfin</a></div>
+</div>
+</section>
+</div></main>
+
+<footer><div class="wrap">
+  <nav class="foot-links" aria-label="Footer"><a href="why.html">Why</a><a href="index.html">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a></nav>
+  <div><b>Home Theater 101</b><br>A beginner's guide to Jellyfin. Multimedia project by Karl Raphael B. Marcos, BSIT 3-1.</div>
+  <div>Official docs: <a href="https://jellyfin.org/docs/">jellyfin.org/docs</a><br>Jellyfin is free and open-source software. This guide is not affiliated with the Jellyfin project.<br>Jellyfin logo by the <a href="https://github.com/jellyfin/jellyfin-ux">Jellyfin contributors</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</div>
+</div></footer>
+</body>
+</html>
