@@ -16,9 +16,8 @@
 <link rel="icon" href="assets/icon-192.png?v=3" sizes="192x192" type="image/png">
 <link rel="icon" href="assets/logo.svg?v=3" sizes="any" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png?v=3">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/quicksand-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/noto-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/theme.js"></script>
 <style>
@@ -132,7 +131,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
   <h2>Quickstart Guide</h2>
   <p class="lead">Watch the whole setup in under three minutes. It covers preparing a media folder, installing Jellyfin, the setup wizard, fixing a missing poster, and watching on an Android phone. Each step below follows the same order, with a button to jump to that part of the video and extra tips the video doesn't cover.</p>
   <div class="vid">
-    <div class="pw"><div id="qs"><a class="ytfb" href="https://youtu.be/7p8yElCo4sE" target="_blank" rel="noopener"><img src="poster.jpg" alt="Quickstart Guide video preview"><span>Watch on YouTube</span></a></div></div>
+    <div class="pw"><div id="qs"><a class="ytfb" href="https://youtu.be/7p8yElCo4sE" target="_blank" rel="noopener"><img src="poster-640.jpg" srcset="poster-640.jpg 640w, poster.jpg 1280w" sizes="(max-width:900px) calc(100vw - 40px), 700px" width="1280" height="720" alt="Quickstart Guide video preview"><span>Watch on YouTube</span></a></div></div>
     <ol class="chap" id="chap"></ol>
   </div>
 </div></section>
@@ -298,7 +297,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
   document.querySelectorAll('.seek').forEach(b=>b.addEventListener('click',e=>{if(!P)return;show(document.getElementById('video'));go(+b.dataset.t,e)}));
   const bs=[...ol.querySelectorAll('a')];
   window.onYouTubeIframeAPIReady=()=>{
-    const pl=new YT.Player('qs',{videoId:ID,playerVars:{rel:0,playsinline:1},events:{onReady:()=>{P=pl;setInterval(()=>{const t=P.getCurrentTime?P.getCurrentTime():0;let k=0;C.forEach((c,i)=>{if(t>=c[0])k=i});bs.forEach((b,i)=>b.classList.toggle('on',i===k))},1000)}}});
+    const pl=new YT.Player('qs',{host:'https://www.youtube-nocookie.com',videoId:ID,playerVars:{rel:0,playsinline:1},events:{onReady:()=>{P=pl;setInterval(()=>{const t=P.getCurrentTime?P.getCurrentTime():0;let k=0;C.forEach((c,i)=>{if(t>=c[0])k=i});bs.forEach((b,i)=>b.classList.toggle('on',i===k))},1000)}}});
   };
   const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.body.appendChild(sc);
 }
