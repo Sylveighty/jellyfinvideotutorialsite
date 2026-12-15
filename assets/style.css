@@ -2,7 +2,7 @@
 
 /* Colors and base */
 :root{color-scheme:dark;--bg:#101010;--panel:#1c1c1e;--line:#2c2c30;--ink:#f1f1f3;--mute:#a7a7b0;--pur:#aa5cc3;--blu:#00a4dc;--grad:linear-gradient(120deg,#aa5cc3,#00a4dc);--grad-solid:linear-gradient(120deg,#9148ac,#0077a3)}
-:root[data-theme=light]{color-scheme:light;--bg:#f6f5f9;--panel:#fff;--line:#e2e0ea;--ink:#16161a;--mute:#55556a;--pur:#8a3fa6;--blu:#00719d;--grad:var(--grad-solid)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f5f9;--panel:#fff;--line:#e2e0ea;--ink:#16161a;--mute:#55556a;--pur:#8a3fa6;--blu:#00668d;--grad:var(--grad-solid)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:76px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
@@ -27,6 +27,12 @@ main:focus{outline:none}
 .links{display:flex;gap:4px;margin-left:auto}
 .links a{flex:none;display:flex;align-items:center;min-height:44px;color:var(--mute);text-decoration:none;font-size:15px;padding:0 12px;border-radius:8px}
 .links a:hover,.links a[aria-current]{color:var(--ink);background:var(--panel)}
+.theme{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+.theme[hidden]{display:none}
+.theme:hover{border-color:var(--mute)}
+.theme svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon,:root[data-theme=light] .theme .sun{display:none}
+:root[data-theme=light] .theme .moon{display:block}
 footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--mute);font-size:14.5px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between}
 footer b{color:var(--ink);font-family:Quicksand,sans-serif}
@@ -36,6 +42,8 @@ footer b{color:var(--ink);font-family:Quicksand,sans-serif}
   html{scroll-padding-top:120px}
   .site .wrap{flex-wrap:wrap;gap:0;padding-block:4px}
   .links{margin-left:-12px;width:100%}
+  .theme{order:1;margin-left:auto}
+  .links{order:2}
 }
 
 /* Buttons, cards and steps */

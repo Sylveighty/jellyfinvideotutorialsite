@@ -20,6 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<script src="assets/theme.js"></script>
 <style>
 /* The step links stick to the top here, so the site header scrolls away to save space on phones */
 .site{position:static}
@@ -36,6 +37,7 @@ html{scroll-padding-top:64px}
 @media(max-width:420px){.step .btn{margin-left:0}}
 .why-link{margin:18px 0 0;font-size:16px}
 .hero{padding:56px 0 64px;background:radial-gradient(900px 500px at 85% 30%,color-mix(in srgb,var(--pur) 28%,transparent),transparent 70%),radial-gradient(700px 400px at 70% 90%,color-mix(in srgb,var(--blu) 22%,transparent),transparent 70%)}
+:root[data-theme=light] .hero{background:radial-gradient(900px 500px at 85% 30%,color-mix(in srgb,var(--pur) 16%,transparent),transparent 70%),radial-gradient(700px 400px at 70% 90%,color-mix(in srgb,var(--blu) 14%,transparent),transparent 70%)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(36px,5.4vw,56px);line-height:1.04}
 .hero h1 span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -74,6 +76,7 @@ section{padding:64px 0;border-top:1px solid var(--line)}
   <nav class="links" aria-label="Main">
     <a href="why.html">Why</a><a href="index.html" aria-current="page">Guide</a><a href="downloads.html">Downloads</a><a href="docs/index.html">Docs</a><a href="#help">Help</a>
   </nav>
+  <button class="theme" type="button" aria-label="Light theme" aria-pressed="false" hidden><svg class="sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><svg class="moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button>
 </div></header>
 <nav class="jump" aria-label="Steps in this guide"><div class="wrap">
   <a href="#video">Video</a><a href="#prep">1 Folder</a><a href="#install">2 Install</a><a href="#wizard">3 Setup</a><a href="#tidy">4 Fix &amp; play</a><a href="#watch">5 Phone</a><a href="#help">Help</a>
