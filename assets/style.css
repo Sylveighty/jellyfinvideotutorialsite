@@ -13,7 +13,7 @@ a{color:var(--blu)}
 code{font-size:.92em;background:var(--panel);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
 pre{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14px;line-height:1.5}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-.lead{color:var(--mute);max-width:36em;font-size:17.5px;margin:0 0 28px}
+.lead{color:var(--mute);max-width:34em;font-size:17.5px;margin:0 0 28px}
 :focus-visible{outline:3px solid var(--blu);outline-offset:3px;border-radius:6px}
 main:focus{outline:none}
 .skip{position:absolute;left:12px;top:-80px;z-index:20;background:var(--panel);color:var(--ink);padding:12px 18px;border-radius:10px}
@@ -61,7 +61,7 @@ footer b{color:var(--ink);font-family:Quicksand,sans-serif}
 .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--pur) 18%,transparent);margin-bottom:12px}
 .ico svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 ol.do{padding-left:0;list-style:none;counter-reset:d;margin:0}
-ol.do li{counter-increment:d;position:relative;padding:0 0 16px 42px;max-width:40em}
+ol.do li{counter-increment:d;position:relative;padding:0 0 16px 42px;max-width:37em}
 ol.do li::before{content:counter(d);position:absolute;left:0;top:1px;width:28px;height:28px;border-radius:8px;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;font:700 14px Quicksand,sans-serif;color:var(--blu)}
 .tip{border-left:4px solid var(--blu);background:color-mix(in srgb,var(--blu) 10%,var(--panel));padding:14px 16px;border-radius:0 12px 12px 0;margin:8px 0 0;font-size:16px;max-width:38em}
 .warn{border-left-color:#e8a33d;background:color-mix(in srgb,#e8a33d 10%,var(--panel))}
@@ -70,7 +70,7 @@ pre.tree{margin:10px 0 0;font-size:13.5px}
 /* Question and answer rows */
 details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px;max-width:820px}
 summary{cursor:pointer;font:600 17px/1.4 Quicksand,sans-serif;padding:16px 0;min-height:44px}
-details p{margin:0 0 16px;color:var(--mute);max-width:38em}
+details p{margin:0 0 16px;color:var(--mute);max-width:36em}
 details code{background:var(--bg)}
 
 /* Docs and downloads pages */
@@ -82,7 +82,7 @@ details code{background:var(--bg)}
 .doc .lead{margin-bottom:0}
 .body>h2{font-size:clamp(24px,3vw,30px);margin:48px 0 .5em;padding-top:28px;border-top:1px solid var(--line)}
 .body>h3{margin:28px 0 .5em}
-.body>p,.body>ul{max-width:36em}
+.body>p,.body>ul{max-width:34em}
 .body>p{margin:0 0 16px}
 .body>.lead{margin-bottom:8px}
 .body>ul{padding-left:22px;margin:0 0 16px}
@@ -126,7 +126,7 @@ tbody th{font-weight:600}
 .card.dl .btn{margin-top:auto}
 .stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .page section{margin-top:52px}
-.page section>p{max-width:36em}
+.page section>p{max-width:34em}
 .stores+.tip{margin:20px 0}
 @media(max-width:400px){.links{margin-left:-8px}.links a{padding:0 8px;font-size:14.5px}}
 @media(max-width:350px){.links{margin-left:-6px}.links a{padding:0 6px;font-size:14px}}
